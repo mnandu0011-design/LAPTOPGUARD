@@ -1,0 +1,26 @@
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import rateLimit from 'express-rate-limit';
+import { createRepos } from './repositories/index.js';
+import { createServices } from './services/index.js';
+import { buildRouter } from './routes/index.js';
+import { errorHandler } from './middleware/index.js';
+
+export function createApp({ db, config }) {
+  const repos = createRepos(db);
+  const services = createServices({ repos, config });
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(helmet());
+  app.use(cors({ origin: config.corsOrigin }));
+  app.use(express.json({ limit: '100kb' }));
+  app.use('/api', rateLimit({
+    windowMs: 15 * 60 * 1000, limit: config.rateLimit.general, standardHeaders: true, legacyHeaders: false,
+    handler: (req, res) => res.status(429).json({ ok: false, error: { code: 'RATE_LIMITED', message: 'Too many requests. Please try again in a few minutes.' } }),
+  }));
+  app.use('/api', buildRouter({ services, config }));
+  app.use('/api', (req, res) => res.status(404).json({ ok: false, error: { code: 'NOT_FOUND', message: 'Unknown API route.' } }));
+  app.use(errorHandler);
+  return { app, repos, services };
+}
