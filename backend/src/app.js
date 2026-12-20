@@ -2,10 +2,17 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createRepos } from './repositories/index.js';
 import { createServices } from './services/index.js';
 import { buildRouter } from './routes/index.js';
 import { errorHandler } from './middleware/index.js';
+
+const frontendDist = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../frontend/dist',
+);
 
 export function createApp({ db, config }) {
   const repos = createRepos(db);
@@ -21,6 +28,15 @@ export function createApp({ db, config }) {
   }));
   app.use('/api', buildRouter({ services, config }));
   app.use('/api', (req, res) => res.status(404).json({ ok: false, error: { code: 'NOT_FOUND', message: 'Unknown API route.' } }));
+
+  // Serve the compiled Vite/React app from the same Render web service as the API.
+  app.use(express.static(frontendDist));
+  app.get('*', (req, res, next) => {
+    res.sendFile(path.join(frontendDist, 'index.html'), (error) => {
+      if (error) next(error);
+    });
+  });
+
   app.use(errorHandler);
   return { app, repos, services };
 }
