@@ -1,0 +1,265 @@
+{
+  "ran_at": "2026-12-23T04:45:25.976Z",
+  "total": 51,
+  "passed": 51,
+  "failed": 0,
+  "failures": [],
+  "console_issues": {},
+  "results": [
+    {
+      "name": "landing page renders",
+      "ok": true,
+      "ms": 1245
+    },
+    {
+      "name": "unauthenticated /dashboard redirects to /login",
+      "ok": true,
+      "ms": 672
+    },
+    {
+      "name": "unknown route shows the 404 page",
+      "ok": true,
+      "ms": 598
+    },
+    {
+      "name": "sign up through the form lands on the dashboard",
+      "ok": true,
+      "ms": 1391
+    },
+    {
+      "name": "logout then login with the form",
+      "ok": true,
+      "ms": 1076
+    },
+    {
+      "name": "wrong password is refused with a message",
+      "ok": true,
+      "ms": 1083
+    },
+    {
+      "name": "invalid laptop details are rejected by the form (junk serial)",
+      "ok": true,
+      "ms": 1094
+    },
+    {
+      "name": "adding an HP laptop (no official API) ends in MANUAL REVIEW, never VERIFIED",
+      "ok": true,
+      "ms": 1357
+    },
+    {
+      "name": "pair an agent, then submit a real location report; Tracking shows no-key message (no fake map)",
+      "ok": true,
+      "ms": 1006
+    },
+    {
+      "name": "admin reviews: approval needs a reason; decision recorded and visible to the owner",
+      "ok": true,
+      "ms": 2522
+    },
+    {
+      "name": "non-admin cannot open the admin API or see admin navigation",
+      "ok": true,
+      "ms": 946
+    },
+    {
+      "name": "route /dashboard renders without console errors (desktop)",
+      "ok": true,
+      "ms": 1092
+    },
+    {
+      "name": "route /devices renders without console errors (desktop)",
+      "ok": true,
+      "ms": 899
+    },
+    {
+      "name": "route /verify renders without console errors (desktop)",
+      "ok": true,
+      "ms": 902
+    },
+    {
+      "name": "route /devices/new renders without console errors (desktop)",
+      "ok": true,
+      "ms": 900
+    },
+    {
+      "name": "route /devices/:id renders without console errors (desktop)",
+      "ok": true,
+      "ms": 930
+    },
+    {
+      "name": "route /devices/:id/edit renders without console errors (desktop)",
+      "ok": true,
+      "ms": 904
+    },
+    {
+      "name": "route /tracking renders without console errors (desktop)",
+      "ok": true,
+      "ms": 941
+    },
+    {
+      "name": "route /history renders without console errors (desktop)",
+      "ok": true,
+      "ms": 1000
+    },
+    {
+      "name": "route /bluetooth renders without console errors (desktop)",
+      "ok": true,
+      "ms": 890
+    },
+    {
+      "name": "route /sleep-research renders without console errors (desktop)",
+      "ok": true,
+      "ms": 976
+    },
+    {
+      "name": "route /voice renders without console errors (desktop)",
+      "ok": true,
+      "ms": 931
+    },
+    {
+      "name": "route /sound renders without console errors (desktop)",
+      "ok": true,
+      "ms": 1001
+    },
+    {
+      "name": "route /lost renders without console errors (desktop)",
+      "ok": true,
+      "ms": 917
+    },
+    {
+      "name": "route /recovered renders without console errors (desktop)",
+      "ok": true,
+      "ms": 904
+    },
+    {
+      "name": "route /notifications renders without console errors (desktop)",
+      "ok": true,
+      "ms": 882
+    },
+    {
+      "name": "route /profile renders without console errors (desktop)",
+      "ok": true,
+      "ms": 880
+    },
+    {
+      "name": "route /security renders without console errors (desktop)",
+      "ok": true,
+      "ms": 907
+    },
+    {
+      "name": "route /admin renders without console errors (desktop)",
+      "ok": true,
+      "ms": 882
+    },
+    {
+      "name": "route /help renders without console errors (desktop)",
+      "ok": true,
+      "ms": 888
+    },
+    {
+      "name": "mobile 375px: /dashboard has no horizontal page overflow",
+      "ok": true,
+      "ms": 1087
+    },
+    {
+      "name": "mobile 375px: /devices has no horizontal page overflow",
+      "ok": true,
+      "ms": 898
+    },
+    {
+      "name": "mobile 375px: /devices/new has no horizontal page overflow",
+      "ok": true,
+      "ms": 909
+    },
+    {
+      "name": "mobile 375px: /devices/:id has no horizontal page overflow",
+      "ok": true,
+      "ms": 902
+    },
+    {
+      "name": "mobile 375px: /tracking has no horizontal page overflow",
+      "ok": true,
+      "ms": 937
+    },
+    {
+      "name": "mobile 375px: /history has no horizontal page overflow",
+      "ok": true,
+      "ms": 877
+    },
+    {
+      "name": "mobile 375px: /bluetooth has no horizontal page overflow",
+      "ok": true,
+      "ms": 878
+    },
+    {
+      "name": "mobile 375px: /voice has no horizontal page overflow",
+      "ok": true,
+      "ms": 898
+    },
+    {
+      "name": "mobile 375px: /sound has no horizontal page overflow",
+      "ok": true,
+      "ms": 889
+    },
+    {
+      "name": "mobile 375px: /notifications has no horizontal page overflow",
+      "ok": true,
+      "ms": 872
+    },
+    {
+      "name": "mobile 375px: /help has no horizontal page overflow",
+      "ok": true,
+      "ms": 873
+    },
+    {
+      "name": "mobile menu opens and navigates",
+      "ok": true,
+      "ms": 956
+    },
+    {
+      "name": "Maps: Tracking draws a marker at the exact submitted coordinates, with name, accuracy circle and controls",
+      "ok": true,
+      "ms": 1023
+    },
+    {
+      "name": "Maps: a new report moves the marker within the 10 s refresh (live update)",
+      "ok": true,
+      "ms": 9435
+    },
+    {
+      "name": "Maps: detector sightings use their own marker and are labelled as the detector position",
+      "ok": true,
+      "ms": 897
+    },
+    {
+      "name": "Maps: a laptop with no location shows a clear message and no marker",
+      "ok": true,
+      "ms": 741
+    },
+    {
+      "name": "Maps: key rejected by Google shows an error, not an empty fake map",
+      "ok": true,
+      "ms": 1491
+    },
+    {
+      "name": "Voice: spoken \"Find my laptop\" is only a success after the laptop acknowledges (agent played by this script)",
+      "ok": true,
+      "ms": 3420
+    },
+    {
+      "name": "Voice: failure reported by the laptop is shown as FAILED",
+      "ok": true,
+      "ms": 3047
+    },
+    {
+      "name": "Voice: unsupported browser shows a message and manual controls",
+      "ok": true,
+      "ms": 2239
+    },
+    {
+      "name": "Dashboard shows verification panel, masked serial and counts from the database",
+      "ok": true,
+      "ms": 1161
+    }
+  ]
+}

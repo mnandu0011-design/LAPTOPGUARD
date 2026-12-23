@@ -1,0 +1,22 @@
+{
+  "name": "laptopguard",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LaptopGuard - consent-based laptop tracking and recovery (local build)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "setup": "node scripts/setup.js",
+    "make-admin": "node --disable-warning=ExperimentalWarning scripts/make-admin.js",
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "test": "npm test --prefix backend && node --test frontend/tests/voice.test.mjs && npm run test:rls",
+    "build": "npm run build --prefix frontend",
+    "test:rls": "node --test supabase/tests/rls.test.mjs",
+    "test:e2e": "node e2e/run.mjs",
+    "test:agent": "python3 -m unittest discover -s laptop-agent/tests"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

@@ -1,0 +1,14 @@
+# Secrets / machine-specific
+local.properties
+*.jks
+*.keystore
+# Gradle / Android Studio
+.gradle/
+build/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+# Gradle wrapper jar is not committed by the scaffold; generate with `gradle wrapper` (see README)
+gradle/wrapper/gradle-wrapper.jar
