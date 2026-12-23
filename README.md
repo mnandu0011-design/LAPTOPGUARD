@@ -1,4 +1,4 @@
-# LaptopGuard
+# LaptopGuard.
 
 Consent-based laptop tracking and recovery. **Local build**: React + Vite frontend, Node.js + Express API, SQLite database, Python laptop agent.
 No GitHub, Supabase, Firebase or paid service is required or connected.
